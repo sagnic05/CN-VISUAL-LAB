@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CN Visual Lab</title>
+    <!-- Tab Icon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="toastNotification" class="toast-notification">Notification Message</div>
+
+    <div class="dashboard-container">
+        
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <svg class="logo-svg" viewBox="0 0 24 24" width="32" height="32" stroke="var(--accent-teal)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <h2>CN Visual Lab<br><span>Computer Networks</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <p class="nav-title">LEARN</p>
+                <a href="#" class="nav-item active">Dashboard</a>
+                <a href="#" class="nav-item" onclick="openRoadmapModal()">Roadmap</a>
+                <a href="#" class="nav-item" onclick="openAllTopicsModal()">All Topics</a>
+                <a href="#" class="nav-item" onclick="openVisualExplorerModal()">Visual Explorer</a>
+                
+                <p class="nav-title">PRACTICE</p>
+                <a href="#" class="nav-item" onclick="openSubnetModal()">Subnetting Lab</a>
+                <a href="#" class="nav-item" onclick="openTopologyModal()">Topology Builder</a>
+                <a href="#" class="nav-item" onclick="openProtocolModal()">Protocol Simulator</a>
+
+                <p class="nav-title">EXTRAS</p>
+                <a href="#" class="nav-item" onclick="openVivaModal()">Viva Questions</a>
+                <a href="#" class="nav-item" onclick="openComingSoonModal('Cheat Sheets')">Cheat Sheets</a>
+                <a href="#" class="nav-item" onclick="openTroubleshootModal()">Troubleshooting</a>
+                <a href="#" class="nav-item" onclick="openComingSoonModal('Exam Prep')">Exam Prep</a>
+            </nav>
+
+            <div class="study-streak">
+                <p>Study Streak 🔥</p>
+                <h3 id="uiStreakDays">0 Days</h3>
+                <div class="streak-bar">
+                    <div id="uiStreakFill" class="streak-fill" style="width: 0%;"></div>
+                </div>
+                <p id="uiStreakSubtext" class="streak-subtext">Start learning today!</p>
+            </div>
+
+            <!-- STATIC FOOTER (About the Creator) -->
+            <div class="sidebar-footer">
+                <p class="footer-about"><strong>About the Creator:</strong><br>B.Tech Computer Science student at Hooghly Engineering & Technology College. Passionate about full-stack & Android development.</p>
+                <div class="footer-links">
+                    <span>📍 Berhampore, WB</span>
+                    <a href="mailto:your.email@example.com">✉️ Contact</a>
+                </div>
+                <p class="footer-copy">© 2026 CN Visual Lab.<br>All rights reserved.</p>
+            </div>
+        </aside>
+
+        <!-- Middle Main Content -->
+        <main class="main-content">
+            <header class="top-search">
+                <input type="text" placeholder="Search topics, labs, concepts...">
+            </header>
+
+            <section class="hero-section">
+                <div class="hero-content">
+                    <p class="welcome-text">Welcome, <span id="heroUserName">Guest</span>! 👋</p>
+                    <h1>Learn Computer Networks<br>
+                    <span class="highlight-blue">Visually.</span> 
+                    <span class="highlight-purple">Practically.</span> 
+                    <span class="highlight-teal">Effectively.</span></h1>
+                    <p class="hero-subtext">Interactive labs, beautiful animations and real-world simulations to make you a networking expert.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="openRoadmapModal()">Explore Roadmap</button>
+                        <button class="btn-secondary" onclick="openAllTopicsModal()">View All Topics</button>
+                    </div>
+                </div>
+                <div class="hero-graphic">
+                    <div class="glowing-globe"></div>
+                </div>
+            </section>
+
+            <section class="continue-banner">
+                <p class="section-label">Current Module</p>
+                <div class="continue-card">
+                    <div class="continue-icon">🚀</div>
+                    <div class="continue-info">
+                        <p>Topic: <span id="currentModuleTitle">Basics of Networking</span></p>
+                        <div class="continue-progress">
+                            <div class="progress-track">
+                                <div id="currentModuleProgress" class="progress-fill" style="width: 0%; background-color: var(--accent-teal); box-shadow: 0 0 10px var(--accent-teal); transition: width 1s ease;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="continue-action">
+                        <span id="currentModulePercent" class="percent">0% Complete</span>
+                        <button class="btn-continue" onclick="openLessonModal(document.getElementById('currentModuleTitle').innerText)">Start →</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="explore-topics">
+                <div class="section-header">
+                    <h3>Explore Topics</h3>
+                    <a href="#" class="view-all" onclick="openAllTopicsModal()">View All ↗</a>
+                </div>
+                <div class="topics-grid" id="topicsGrid"></div>
+            </section>
+
+            <section class="live-network">
+                <div class="section-header">
+                    <h3>Live Network Visualization <span class="live-badge">● Live</span></h3>
+                </div>
+                <div class="network-container">
+                    <canvas id="networkCanvas"></canvas>
+                    <div class="network-overlay">
+                        <h4>What's happening?</h4>
+                        <p>Packets are traveling between multiple nodes around the world.</p>
+                        <p class="stat-label">Active Connections</p>
+                        <h2 class="stat-value">34,120</h2>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar (Profile) -->
+        <aside class="right-panel">
+            <div class="user-profile">
+                <div class="avatar" id="uiAvatarInitial">G</div>
+                <div class="user-info">
+                    <p class="name" id="uiUserName">Guest User</p>
+                    <p class="role" id="uiUserRole">Networking Beginner</p>
+                    <button class="btn-edit" onclick="openProfileModal()">⚙️ Set Profile</button>
+                </div>
+            </div>
+
+            <div class="progress-widget">
+                <h3>Your Progress</h3>
+                <div class="progress-ring" id="uiProgressRing" style="background: conic-gradient(var(--accent-blue) 0%, var(--border-color) 0);">
+                    <div class="progress-ring-inner">
+                        <span class="percentage" id="uiProgressPercent">0%</span>
+                        <span class="label">Overall</span>
+                    </div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-row"><span>Topics Completed</span><span id="uiTopicsCount">0/25</span></div>
+                    <div class="stat-row"><span>Labs Completed</span><span id="uiLabsCount">0/30</span></div>
+                    <div class="stat-row"><span>Quizzes Solved</span><span id="uiQuizCount">0/120</span></div>
+                </div>
+                <button class="btn-outline-full" onclick="openProgressModal()">View Progress →</button>
+            </div>
+            
+            <div class="quick-labs">
+                <h3>Quick Labs</h3>
+                <div class="lab-card" onclick="openPacketModal()">
+                    <h4>Packet Flow Simulator</h4>
+                    <p>Simulate packet journey</p>
+                    <span class="lab-arrow">›</span>
+                </div>
+                <div class="lab-card" onclick="openSubnetModal()">
+                    <h4>Subnet Calculator</h4>
+                    <p>Practice subnetting</p>
+                    <span class="lab-arrow">›</span>
+                </div>
+                <div class="lab-card" onclick="openDnsModal()">
+                    <h4>DNS Lookup Simulation</h4>
+                    <p>See DNS in action</p>
+                    <span class="lab-arrow">›</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- PROFILE EDIT MODAL -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2>Set Your Profile</h2>
+                <button class="close-btn" onclick="closeProfileModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Display Name / Nickname</label>
+                    <input type="text" id="nameInput" placeholder="e.g. Sagnic Bhattacharyya">
+                </div>
+                <div class="input-group">
+                    <label>About Me (Role / College)</label>
+                    <input type="text" id="roleInput" placeholder="e.g. B.Tech CSE">
+                </div>
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" id="locationInput" placeholder="e.g. Berhampore, WB">
+                </div>
+                <div class="input-group">
+                    <label>Contact Email</label>
+                    <input type="email" id="emailInput" placeholder="e.g. hello@example.com">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button class="btn-secondary" style="flex: 1; color: #F87171; border-color: #F87171;" onclick="resetProgressData()">Reset Progress</button>
+                    <button class="btn-primary" style="flex: 1;" onclick="saveProfileData()">Save Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALL OTHER MODALS -->
+    <div class="modal-overlay" id="lessonModal">
+        <div class="modal-content" style="max-width: 800px; max-height: 85vh; overflow-y: auto;">
+            <div class="modal-header"><h2 id="lessonTitle">Topic Title</h2><button class="close-btn" onclick="closeLessonModal()">✕</button></div>
+            <div class="modal-body lesson-text" id="lessonContent"></div>
+            <div style="margin-top: 30px; display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                <button class="btn-secondary" onclick="closeLessonModal()">← Back</button>
+                <button class="btn-primary" onclick="markLessonComplete()">Mark as Complete ✔</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="comingSoonModal">
+        <div class="modal-content" style="text-align: center; max-width: 400px;">
+            <div class="modal-header" style="justify-content: center; margin-bottom: 10px;"><h2 id="comingSoonTitle">Module Name</h2></div>
+            <div class="modal-body">
+                <div style="font-size: 3rem; margin: 20px 0;">🚧</div>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">This module is currently under active development. Check back soon!</p>
+                <button class="btn-primary" onclick="closeComingSoonModal()">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="roadmapModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header"><h2>Learning Roadmap</h2><button class="close-btn" onclick="closeRoadmapModal()">✕</button></div>
+            <div class="modal-body">
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Follow this structured path to master Computer Networks from scratch.</p>
+                <div class="roadmap-timeline" id="roadmapTimeline">
+                    <div class="rm-step active" data-topic="Basics of Networking">
+                        <div class="rm-marker">1</div>
+                        <div class="rm-content">
+                            <h4>Basics of Networking</h4><p>LAN, WAN, Topologies, Transmission Media.</p>
+                            <button class="btn-primary rm-btn" style="margin-top: 10px; padding: 6px 12px; font-size: 0.8rem;" onclick="startModuleFromRoadmap('Basics of Networking')">Start Learning</button>
+                        </div>
+                    </div>
+                    <div class="rm-step" data-topic="OSI Model"><div class="rm-marker">2</div><div class="rm-content"><h4>OSI Model</h4><p>7 Layers, Data Encapsulation, Peer-to-Peer processes.</p></div></div>
+                    <div class="rm-step" data-topic="TCP/IP Model"><div class="rm-marker">3</div><div class="rm-content"><h4>TCP/IP Model</h4><p>Protocol comparison, IPv4 vs IPv6, Subnetting.</p></div></div>
+                    <div class="rm-step" data-topic="Routing Protocols"><div class="rm-marker">4</div><div class="rm-content"><h4>Routing Protocols</h4><p>MAC Addresses, ARP, Static Routing, OSPF, BGP.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="allTopicsModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header"><h2>All Topics Library</h2><button class="close-btn" onclick="closeAllTopicsModal()">✕</button></div>
+            <div class="modal-body">
+                <input type="text" id="topicSearchInput" placeholder="Search for a specific topic..." style="width: 100%; padding: 12px; border-radius: 8px; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); margin-bottom: 20px;">
+                <div class="topics-grid" id="modalTopicsGrid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-height: 50vh; overflow-y: auto; padding-right: 10px;">
+                    <div class="topic-card" onclick="selectTopic(this)"><div class="card-title-group"><h4>Physical Layer</h4></div><p class="topic-desc" style="margin-top:10px;">Cables, Signals, Hubs</p></div>
+                    <div class="topic-card" onclick="selectTopic(this)"><div class="card-title-group"><h4>Data Link Layer</h4></div><p class="topic-desc" style="margin-top:10px;">MAC, Switches, Framing</p></div>
+                    <div class="topic-card" onclick="selectTopic(this)"><div class="card-title-group"><h4>Network Layer</h4></div><p class="topic-desc" style="margin-top:10px;">IP, Routers, Packets</p></div>
+                    <div class="topic-card" onclick="selectTopic(this)"><div class="card-title-group"><h4>Transport Layer</h4></div><p class="topic-desc" style="margin-top:10px;">TCP, UDP, Ports</p></div>
+                    <div class="topic-card" onclick="selectTopic(this)"><div class="card-title-group"><h4>Subnetting</h4></div><p class="topic-desc" style="margin-top:10px;">CIDR, VLSM, Masks</p></div>
+                    <div class="topic-card" onclick="selectTopic(this)"><div class="card-title-group"><h4>Routing Protocols</h4></div><p class="topic-desc" style="margin-top:10px;">OSPF, RIP, BGP</p></div>
+                    <div class="topic-card" onclick="selectTopic(this)"><div class="card-title-group"><h4>DNS & DHCP</h4></div><p class="topic-desc" style="margin-top:10px;">Resolution, Allocation</p></div>
+                    <div class="topic-card" onclick="selectTopic(this)"><div class="card-title-group"><h4>Cryptography</h4></div><p class="topic-desc" style="margin-top:10px;">RSA, AES, Hashes</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="visualExplorerModal">
+        <div class="modal-content" style="max-width: 750px;">
+            <div class="modal-header"><h2>Visual Concept Explorer</h2><button class="close-btn" onclick="closeVisualExplorerModal()">✕</button></div>
+            <div class="modal-body">
+                <p style="color: var(--text-muted); margin-bottom: 20px; text-align: center;">Click a core concept to explore its sub-components.</p>
+                <div class="ve-container" id="veContainer">
+                    <div class="ve-center-node" onclick="expandConcept('osi')">OSI Model</div>
+                    <div class="ve-center-node" onclick="expandConcept('protocols')" style="left: 20%;">Protocols</div>
+                    <div class="ve-center-node" onclick="expandConcept('hardware')" style="left: 80%;">Hardware</div>
+                </div>
+                <div id="veInfoPanel" class="ve-info-panel"><h4 style="color: var(--text-muted); text-align: center; margin-top: 10px;">Select a node above to view details.</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="progressModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header"><h2>Detailed Progress Analytics</h2><button class="close-btn" onclick="closeProgressModal()">✕</button></div>
+            <div class="modal-body">
+                <div style="display: flex; gap: 20px; margin-bottom: 25px;">
+                    <div style="flex: 1; background: var(--bg-main); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); text-align: center;">
+                        <h3 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">Course Completion</h3>
+                        <h2 id="modalOverallPercent" style="color: var(--accent-blue); font-size: 2.5rem; font-weight: bold;">0%</h2>
+                    </div>
+                    <div style="flex: 1; background: var(--bg-main); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); text-align: center;">
+                        <h3 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">Current Streak</h3>
+                        <h2 id="modalStreak" style="color: var(--accent-teal); font-size: 2.5rem; font-weight: bold;">0 Days</h2>
+                    </div>
+                </div>
+                <h4 style="margin-bottom: 15px; color: var(--text-main);">Module Breakdown</h4>
+                <div style="display: flex; flex-direction: column; gap: 20px; background: var(--bg-main); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color);">
+                    <div><div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;"><span style="color: var(--text-muted);">Theory Topics</span><span id="modalTheoryCount" style="color: var(--text-main); font-weight: 500;">0/25</span></div><div class="progress-track" style="height: 6px;"><div id="modalTheoryFill" class="progress-fill" style="width: 0%; background: var(--accent-blue);"></div></div></div>
+                    <div><div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;"><span style="color: var(--text-muted);">Practical Labs</span><span id="modalLabsCount" style="color: var(--text-main); font-weight: 500;">0/30</span></div><div class="progress-track" style="height: 6px;"><div id="modalLabsFill" class="progress-fill" style="width: 0%; background: var(--accent-purple);"></div></div></div>
+                    <div><div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;"><span style="color: var(--text-muted);">Quizzes & Viva Solved</span><span id="modalQuizCount" style="color: var(--text-main); font-weight: 500;">0/120</span></div><div class="progress-track" style="height: 6px;"><div id="modalQuizFill" class="progress-fill" style="width: 0%; background: var(--accent-teal);"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Labs Modals -->
+    <div class="modal-overlay" id="subnetModal"><div class="modal-content"><div class="modal-header"><h2>Subnet Calculator</h2><button class="close-btn" onclick="closeSubnetModal()">✕</button></div><div class="modal-body"><div class="input-group"><label>IP Address</label><input type="text" id="ipInput" placeholder="e.g., 192.168.1.0" value="192.168.1.0"></div><div class="input-group"><label>CIDR Notation (/)</label><input type="number" id="cidrInput" placeholder="24" value="24" min="1" max="32"></div><button class="btn-primary full-width" onclick="calculateSubnet()" style="margin-top: 15px;">Calculate</button><div class="results-grid" id="subnetResults" style="display: none;"><div class="result-item"><span>Network Address</span><h4 id="resNetwork">-</h4></div><div class="result-item"><span>Subnet Mask</span><h4 id="resMask">-</h4></div><div class="result-item"><span>Broadcast Address</span><h4 id="resBroadcast">-</h4></div><div class="result-item"><span>Usable Host Range</span><h4 id="resRange">-</h4></div><div class="result-item"><span>Total Usable Hosts</span><h4 id="resHosts">-</h4></div></div></div></div></div>
+    <div class="modal-overlay" id="packetModal"><div class="modal-content" style="max-width: 600px;"><div class="modal-header"><h2>TCP 3-Way Handshake</h2><button class="close-btn" onclick="closePacketModal()">✕</button></div><div class="modal-body"><div class="simulation-area"><div class="node client-node"><div class="node-icon">💻</div><span>Client</span></div><div class="pathway"><div class="packet" id="simPacket">SYN</div></div><div class="node server-node"><div class="node-icon">🖥️</div><span>Server</span></div></div><div class="sim-controls"><button class="btn-primary" onclick="startSimulation()">Start Simulation</button><p id="simStatus" class="sim-status">Ready to simulate...</p></div></div></div></div>
+    <div class="modal-overlay" id="dnsModal"><div class="modal-content" style="max-width: 700px;"><div class="modal-header"><h2>DNS Lookup Simulation</h2><button class="close-btn" onclick="closeDnsModal()">✕</button></div><div class="modal-body"><div class="input-group" style="display: flex; gap: 10px; margin-bottom: 25px;"><input type="text" id="domainInput" placeholder="Enter a domain" value="www.google.com" style="flex: 1; margin-bottom: 0;"><button class="btn-primary" onclick="startDnsSimulation()">Resolve Domain</button></div><div class="simulation-area dns-area"><div class="node client-node"><div class="node-icon">💻</div><span>Browser</span></div><div class="pathway dns-path-1"><div class="packet dns-packet-1" id="dnsPacket1">Query</div></div><div class="node resolver-node"><div class="node-icon" style="border-color: var(--accent-teal);">🏢</div><span>ISP</span></div><div class="pathway dns-path-2"><div class="packet dns-packet-2" id="dnsPacket2">Query</div></div><div class="node root-node"><div class="node-icon" style="border-color: var(--accent-purple);">🗄️</div><span>Auth</span></div></div><div class="sim-controls" style="margin-top: 15px;"><p id="dnsStatus" class="sim-status">Waiting for a domain to resolve...</p></div></div></div></div>
+    <div class="modal-overlay" id="topologyModal"><div class="modal-content full-screen-modal"><div class="modal-header"><h2>Topology Builder</h2><div class="topo-toolbox"><button class="btn-tool active" id="tool-pointer" onclick="setTopoMode('pointer')">🖱️ Pointer</button><button class="btn-tool" id="tool-pc" onclick="setTopoMode('pc')">💻 Add PC</button><button class="btn-tool" id="tool-switch" onclick="setTopoMode('switch')">🖧 Add Switch</button><button class="btn-tool" id="tool-router" onclick="setTopoMode('router')">🧭 Add Router</button><button class="btn-tool" id="tool-link" onclick="setTopoMode('link')">🔗 Connect</button><button class="btn-tool btn-danger" onclick="clearTopology()">🗑️ Clear</button></div><button class="close-btn" onclick="closeTopologyModal()">✕</button></div><div class="modal-body topo-body"><div class="topo-workspace" id="topoWorkspace"><svg class="topo-lines" id="topoLines"></svg></div><div class="topo-status"><p id="topoStatusText">Select a tool to begin building your network.</p></div></div></div></div>
+    <div class="modal-overlay" id="vivaModal"><div class="modal-content"><div class="modal-header"><h2>Viva Preparation</h2><button class="close-btn" onclick="closeVivaModal()">✕</button></div><div class="modal-body"><div class="flashcard-container" onclick="flipCard()"><div class="flashcard-inner" id="vivaCard"><div class="flashcard-front"><span class="card-badge">Question <span id="qCurrent">1</span>/5</span><h3 id="vivaQ">What is the difference between TCP and UDP?</h3><p class="flip-hint">Click to flip ↺</p></div><div class="flashcard-back"><span class="card-badge ans-badge">Answer</span><p id="vivaA">TCP is connection-oriented, reliable, and slower. UDP is connectionless, unreliable, but much faster.</p></div></div></div><div class="card-controls"><button class="btn-secondary" onclick="prevViva()">← Previous</button><button class="btn-primary" onclick="nextViva()">Next →</button></div></div></div></div>
+    <div class="modal-overlay" id="troubleshootModal"><div class="modal-content" style="max-width: 650px;"><div class="modal-header"><h2>Troubleshooting Lab</h2><button class="close-btn" onclick="closeTroubleshootModal()">✕</button></div><div class="modal-body"><div class="ts-scenario"><h4>Scenario: The Broken Link</h4><p>PC-1 (192.168.1.10) cannot reach the database server (10.0.0.50). Use the terminal below to run diagnostics and identify the fault.</p></div><div class="ts-diagram"><div class="ts-node">💻<br><span>PC-1</span></div><div class="ts-line" style="background: var(--accent-teal);"></div><div class="ts-node">🖧<br><span>Switch</span></div><div class="ts-line" style="background: var(--accent-teal);"></div><div class="ts-node" style="border-color: #F87171; box-shadow: 0 0 10px rgba(248, 113, 113, 0.4);">🧭<br><span>Router</span></div><div class="ts-line ts-broken" style="background: #F87171;"></div><div class="ts-node">🗄️<br><span>Server</span></div></div><div class="ts-terminal" id="tsTerminal" onclick="document.getElementById('tsInput').focus()"><div class="ts-output" id="tsOutput">Connecting to PC-1 diagnostic terminal...<br>Type 'help' for available commands.<br></div><div class="ts-input-line"><span class="ts-prompt">root@pc-1:~#</span><input type="text" id="tsInput" autocomplete="off" onkeypress="handleTerminal(event)"></div></div><div class="ts-solution-box"><label>Select Root Cause:</label><div style="display: flex; gap: 10px;"><select id="tsDiagnosis" style="flex: 1; padding: 10px; border-radius: 8px; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color);"><option value="">-- Choose Diagnosis --</option><option value="wrong_ip">PC-1 has an invalid IP address</option><option value="interface_down">Router Interface GigabitEthernet0/1 is administratively down</option><option value="no_route">Router has no routing path to 10.0.0.0 network</option></select><button class="btn-primary" onclick="solveTroubleshoot()">Apply Fix</button></div><p id="tsResultMsg" style="margin-top: 15px; font-weight: 500; text-align: center; font-size: 0.9rem;"></p></div></div></div></div>
+    <div class="modal-overlay" id="protocolModal"><div class="modal-content" style="max-width: 650px;"><div class="modal-header"><h2>Protocol Simulator & Comparison</h2><button class="close-btn" onclick="closeProtocolModal()">✕</button></div><div class="modal-body"><div class="proto-tabs"><button class="proto-tab active" onclick="switchProto('tcp', event)">TCP</button><button class="proto-tab" onclick="switchProto('udp', event)">UDP</button><button class="proto-tab" onclick="switchProto('vs', event)">Comparison Table</button></div><div id="proto-tcp" class="proto-view active"><h3>Transmission Control Protocol (TCP)</h3><p>Connection-oriented, reliable, guarantees delivery. Used for web (HTTP/S), email, file transfer.</p><div class="proto-animation"><div class="proto-node">Sender</div><div class="proto-track"><div class="proto-packet tcp-packet">1</div><div class="proto-packet tcp-packet" style="animation-delay: 0.8s">2</div><div class="proto-packet tcp-packet" style="animation-delay: 1.6s">3</div></div><div class="proto-node">Receiver</div></div><p style="text-align: center; margin-top: 15px; font-size: 0.8rem; color: var(--text-muted);">Packets arrive strictly in sequential order.</p></div><div id="proto-udp" class="proto-view"><h3>User Datagram Protocol (UDP)</h3><p>Connectionless, fast, no delivery guarantee. Used for live streaming, VoIP, online gaming.</p><div class="proto-animation"><div class="proto-node">Sender</div><div class="proto-track"><div class="proto-packet udp-packet" style="animation-duration: 1s;">A</div><div class="proto-packet udp-packet" style="top: 10px; animation-duration: 0.7s; animation-delay: 0.2s">B</div><div class="proto-packet udp-packet" style="top: -10px; animation-duration: 1.2s; animation-delay: 0.1s">C</div></div><div class="proto-node" style="border-color: var(--accent-teal);">Receiver</div></div><p style="text-align: center; margin-top: 15px; font-size: 0.8rem; color: var(--text-muted);">Packets fly simultaneously, sometimes out of order.</p></div><div id="proto-vs" class="proto-view"><table class="proto-table"><tr><th>Feature</th><th>TCP</th><th>UDP</th></tr><tr><td>Connection Type</td><td>Connection-oriented</td><td>Connectionless</td></tr><tr><td>Reliability</td><td style="color: var(--accent-teal);">High (Guaranteed)</td><td style="color: #F87171;">Low (Best effort)</td></tr><tr><td>Speed</td><td>Slower (Overhead)</td><td style="color: var(--accent-teal);">Faster (No Overhead)</td></tr><tr><td>Header Size</td><td>20-60 Bytes</td><td>8 Bytes</td></tr></table></div></div></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
